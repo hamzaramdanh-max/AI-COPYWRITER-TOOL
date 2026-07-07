@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CopyWriter Pro | Automated Content Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AI CopyWriter 🤖</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Generator</a>
+            <a href="#pricing">Pricing</a>
+            <button class="settings-toggle" onclick="toggleSettings()">⚙️ API Settings</button>
+        </div>
+    </nav>
+
+    <!-- لوحة إعدادات الـ API -->
+    <div id="settings-panel" class="settings-panel">
+        <h3>Connect Your AI Engine</h3>
+        <p>Paste your API key below to enable live cloud generation, or leave blank for Advanced Demo Mode.</p>
+        <div class="input-group">
+            <label>Gemini / OpenAI API Key:</label>
+            <input type="password" id="api-key" placeholder="sk-or-gemini-key-example...">
+        </div>
+        <button class="action-btn" onclick="toggleSettings()" style="width:100%; background:#38bdf8; color:#0f172a;">Save & Close</button>
+    </div>
+
+    <div class="app-container">
+        <main class="main-content">
+            <div class="card">
+                <h1>AI Marketing Content Generator</h1>
+                <p class="subtitle">Briefly describe your topic below, select your content type, and let the AI do the magic.</p>
+                
+                <div class="input-group">
+                    <label for="prompt">What do you want the AI to write?</label>
+                    <textarea id="prompt" rows="4" placeholder="e.g., GYM, Marketing strategy, Healthy food..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="content-type">Select Content Type</label>
+                    <select id="content-type">
+                        <option value="Blog Article">📝 Blog Article</option>
+                        <option value="Facebook Post">👥 Facebook Post</option>
+                        <option value="Instagram Caption">📸 Instagram Caption</option>
+                        <option value="YouTube Script">🎥 YouTube Script</option>
+                        <option value="Professional Email">📧 Professional Email</option>
+                        <option value="Product Description">🛒 Product Description</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="tone">Select Tone of Voice</label>
+                    <select id="tone">
+                        <option value="Professional & Formal">👔 Professional & Formal</option>
+                        <option value="Witty & Humorous">🚀 Witty & Humorous</option>
+                        <option value="Persuasive">🎯 Persuasive</option>
+                    </select>
+                </div>
+
+                <button id="generate-btn" onclick="generateAIContent()">Generate Content ✨</button>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="output-box">
+                <div class="output-header">
+                    <div style="display: flex; align-items: center;">
+                        <span>Live Preview</span>
+                        <!-- إشارة توضح حالة الموقع للمستخدم -->
+                        <span id="mode-badge" class="mode-badge demo">⚠️ Demo Mode</span>
+                    </div>
+                    <div class="actions">
+                        <button id="copy-btn" class="action-btn" onclick="copyToClipboard()">Copy</button>
+                        <button class="action-btn" onclick="downloadFile('txt')">.TXT</button>
+                        <button class="action-btn" onclick="downloadFile('pdf')">.PDF</button>
+                        <button id="listen-btn" class="action-btn" onclick="speakText()">🔊 Listen</button>
+                    </div>
+                </div>
+                <div id="word-count">Words: 0</div>
+                <div id="ai-response" class="output-text">Your generated content will appear here...</div>
+            </div>
+        </aside>
+    </div>
+
+    <section id="pricing" class="pricing-section">
+        <div class="pricing-header">
+            <h2>Upgrade to Pro for Unlimited AI Power</h2>
+            <p>Simple and transparent pricing for creators and businesses.</p>
+        </div>
+        <div class="pricing-cards">
+            <div class="price-card">
+                <h3>Starter Plan</h3>
+                <div class="price">$0<span>/mo</span></div>
+                <ul class="features">
+                    <li>✓ 2,000 Words / month</li>
+                    <li>✓ 3 Content Types</li>
+                    <li class="no">✕ No Priority Support</li>
+                </ul>
+                <button class="plan-btn" onclick="openCheckout('Starter')">Current Plan</button>
+            </div>
+            <div class="price-card pro">
+                <div class="badge">Most Popular</div>
+                <h3>Pro CopyWriter</h3>
+                <div class="price">$29<span>/mo</span></div>
+                <ul class="features">
+                    <li>✓ 50,000 Words / month</li>
+                    <li>✓ All Content Types</li>
+                    <li>✓ Priority Support</li>
+                </ul>
+                <button class="plan-btn pro-btn" onclick="openCheckout('Pro CopyWriter')">Upgrade to Pro</button>
+            </div>
+            <div class="price-card">
+                <h3>Business</h3>
+                <div class="price">$99<span>/mo</span></div>
+                <ul class="features">
+                    <li>✓ Unlimited Words</li>
+                    <li>✓ API Access</li>
+                    <li>✓ Dedicated Manager</li>
+                </ul>
+                <button class="plan-btn" onclick="openCheckout('Business')">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- شاشة دفع آمنة وواضحة إنها تجريبية -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>💳 Secure Checkout</h2>
+            <p>You are upgrading to the <strong id="selected-plan" style="color:#38bdf8;">Pro</strong> plan.</p>
+            
+            <!-- تحذير واضح للمستخدم -->
+            <p style="color: #ef4444; font-size: 13px; font-weight: bold; margin: 15px 0; background: #fee2e2; padding: 10px; border-radius: 6px;">
+                ⚠️ UI Demonstration Only. Do NOT enter real credit card details.
+            </p>
+
+            <div class="stripe-form-simulation">
+                <input type="text" placeholder="Cardholder Name">
+                <input type="text" placeholder="Card Number (e.g., 4242...)">
+                <div style="display:flex; gap:10px;">
+                    <input type="text" placeholder="MM/YY" style="width:50%;">
+                    <input type="text" placeholder="CVC" style="width:50%;">
+                </div>
+                <button class="stripe-btn" onclick="simulatePaymentSuccess()">Simulate Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <span>|</span>
+            <a href="terms.html">Terms of Service</a>
+        </div>
+        <!-- فوتر احترافي وقانوني -->
+        <p>&copy; 2026 AI CopyWriter Tool. All rights reserved.</p>
+    </footer>
+
+    <div id="toast" class="toast">Copied to clipboard! ✅</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
