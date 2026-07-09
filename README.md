@@ -1,2 +1,1 @@
-# AI-COPYWRITER-TOOL
-AI Marketing Content Generator.
+\# AI CopyWriter SaaS Starter 🚀A professional, modern, and highly scalable AI-powered content generation tool.\## 🌟 Features\- Clean, modern, and responsive UI (Dark Mode default).\- Simulated pricing tiers ready for payment gateway integration.\- Optimized folder structure for seamless backend integration.\- SEO-ready architecture.\## 🛠️ Tech Stack\- Frontend: HTML5, CSS3, Vanilla JavaScript.\- Backend Readiness: Structured for Python/Flask \& Firebase.
